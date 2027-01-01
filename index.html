@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberjack: light every lamp</title>
+<meta name="description" content="A platform game about a lamplighter, twelve rooftops and the music that runs them. Play it in your browser.">
+<meta property="og:title" content="Emberjack: light every lamp">
+<meta property="og:description" content="A platform game about a lamplighter, twelve rooftops and the music that runs them. Play it in your browser.">
+<meta property="og:image" content="https://pauldprice.github.io/emberjack-game/pictures/share.jpg">
+<meta name="theme-color" content="#0f142b">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face { font-family: 'Jack Mono'; src: url('fonts/jetbrains-mono-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jack Mono'; src: url('fonts/jetbrains-mono-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --deep: #0f142b; --night: #161c38; --panel: #1f274f; --raised: #2b356a; --line: #3b4681;
+  --ink: #f2f4ff; --dim: #aeb8e0; --flame: #ffc24d; --coral: #ff8f9e; --sea: #7fd3d0;
+  --mono: 'Jack Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 1.0625rem/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+[hidden] { display: none !important; }
+img, canvas, svg { display: block; max-width: 100%; } img { height: auto; }
+h1, h2, h3 { font-family: var(--mono); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); } h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); } h3 { font-size: 1.05rem; }
+p { margin: 0 0 1em; } p:last-child { margin-bottom: 0; }
+a { color: var(--flame); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; border-radius: 4px; }
+code, kbd { font-family: var(--mono); font-size: .92em; }
+kbd { padding: .1em .45em; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--panel); white-space: nowrap; }
+.dim { color: var(--dim); }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; padding: .7rem clamp(1rem, 3vw, 2rem); background: var(--deep); }
+.top .home { display: flex; align-items: center; gap: .6rem; font: 700 1.05rem var(--mono); letter-spacing: .06em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.top .home img { width: 28px; height: 28px; }
+.top nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; }
+.top nav a { color: var(--dim); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); border-color: var(--flame); }
+.foot { margin-top: 5rem; padding: 2rem clamp(1rem, 3vw, 2rem); background: var(--deep); color: var(--dim); font-size: .95rem; }
+.foot p { max-width: 70ch; }
+
+.button { display: inline-flex; align-items: center; gap: .55em; padding: .7em 1.4em; border-radius: 10px; font: 700 1.05rem var(--mono); text-decoration: none; background: var(--flame); color: #1b1503; border: 0; cursor: pointer; }
+.button:hover { background: #ffd37d; }
+.button.quiet { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } .button.quiet:hover { background: var(--raised); }
+
+/* Pages to read */
+.page { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+.page > header { padding: clamp(2.2rem, 6vw, 4.5rem) 0 2rem; } .page > header p { font-size: 1.2rem; max-width: 58ch; margin-top: 1rem; color: var(--dim); }
+.page section { margin-top: 3.8rem; } .page section > p, .page section > ul { max-width: 66ch; } .page section > h2 + * { margin-top: 1rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 2.5rem; align-items: center; } .two.start { align-items: start; } .two h2 { margin-bottom: 1rem; } .two h3 { margin-bottom: .4rem; } .three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+figure { margin: 0; } figure img { width: 100%; border-radius: 12px; } figcaption { margin-top: .6rem; font-size: .92rem; color: var(--dim); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-weight: 600; } thead th { color: var(--dim); font-weight: 400; font-size: .92rem; }
+.swatch { display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: .5em; vertical-align: -.04em; }
+
+/* Front page */
+.hero { position: relative; min-height: min(78vh, 44rem); display: grid; align-items: end; overflow: hidden; background: var(--deep); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0f142b 4%, #0f142bcc 34%, transparent 72%); }
+.hero > div { position: relative; z-index: 1; width: 100%; max-width: 78rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 2.6rem; }
+.hero h1 { font-size: clamp(2.6rem, 9vw, 5.6rem); letter-spacing: .05em; color: var(--flame); } .hero p { font-size: clamp(1.1rem, 2.2vw, 1.4rem); max-width: 36ch; margin: .5rem 0 1.5rem; }
+.go { display: flex; flex-wrap: wrap; gap: .8rem; }
+.film { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 15rem), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.page section > ul.film { max-width: none; }
+.film img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; } .film b { display: block; margin-top: .5rem; font: 700 1rem var(--mono); } .film span { font-size: .95rem; color: var(--dim); line-height: 1.45; display: block; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.2rem; margin: 0; align-items: baseline; } .keys dt { white-space: nowrap; } .keys dd { margin: 0; }
+
+/* Links worth a visit */
+.links { list-style: none; margin: 1rem 0 0; padding: 0; } .links li { padding: .7rem 0; border-bottom: 1px solid var(--line); } .links a { font-weight: 600; } .links span { display: block; color: var(--dim); }
+.years { list-style: none; margin: 1.4rem 0 0; padding: 0; } .page section > ol.years { max-width: 48rem; }
+.years li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0 1.2rem; padding: 0 0 1.5rem; position: relative; }
+.years b { font: 700 1.1rem var(--mono); color: var(--flame); } .years h3 { margin-bottom: .25rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="home" href="./"><img src="icon.svg" alt="">EMBERJACK</a><nav aria-label="Pages"><a href="play/">Play</a><a href="listen/">Listen</a><a href="steer/">Songs that steer</a><a href="making/">How it was made</a><a href="mods/">MOD history</a></nav></header>
+<main>
+  <div class="hero"><img src="pictures/roof-1.webp" alt="Jack the lamplighter on a rooftop above the Lantern Market, under a grinning moon" width="1280" height="720" fetchpriority="high"><div>
+    <h1>EMBERJACK</h1>
+    <p>Somebody put out every light in the harbour. Every light but yours.</p>
+    <div class="go"><a class="button" href="play/">Play the game</a><a class="button quiet" href="listen/">Listen to the music</a></div>
+  </div></div>
+  <div class="page">
+    <section class="two">
+      <div>
+        <h2>Leap across the rooftops and light every lamp</h2>
+        <p>Emberjack is a platform game for all ages. You are Jack, the last light left in the harbour. There are twelve roofs to cross, and on each of them a friend has fallen under a spell.</p>
+        <p>You don’t hurt anybody. You bring them their light back, and they teach you a move. You will need all of them at the top.</p>
+        <p id="touch" class="dim" hidden>You will need a keyboard or a game pad to play, so try it on a computer. The <a href="listen/">music</a> works here right now.</p>
+      </div>
+      <figure><img src="pictures/friend-6.webp" alt="Tick and Tock, two bears back to back on top of a great clock" width="1280" height="720" loading="lazy"><figcaption>Tick and Tock fell out over the time.</figcaption></figure>
+    </section>
+    <section class="two start">
+      <div>
+        <h2>How to play</h2>
+        <dl class="keys">
+          <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Walk. Hold <kbd>Shift</kbd> to run, which also makes you jump higher</dd>
+          <dt><kbd>Space</kbd></dt><dd>Jump. Hold it to go higher</dd>
+          <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Climb ladders, look up, duck</dd>
+          <dt><kbd>?</kbd></dt><dd>All the controls, including the moves you have learned</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Pause</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Good to know</h2>
+        <ul>
+          <li>Game pads work: plug one in and press a button.</li>
+          <li>It is about 4 MB to load, once. There is nothing to install, no account and no advertising.</li>
+          <li>It suits the picture to your computer by itself. If it isn’t smooth, choose <b>Picture</b> in the menu, then Light or Fast.</li>
+          <li>Your place is kept in this browser. To carry on somewhere else, photograph your window code on the map.</li>
+        </ul>
+      </div>
+    </section>
+    <section>
+      <h2>Twelve roofs</h2>
+      <ul class="film"><li><img src="pictures/roof-0-small.webp" alt="" width="400" height="225" loading="lazy"><b>First Light</b><span>Night, chimneys and the first moths</span></li><li><img src="pictures/roof-1-small.webp" alt="" width="400" height="225" loading="lazy"><b>Lantern Market</b><span>Awnings that bounce, and a street full of paper lanterns</span></li><li><img src="pictures/roof-2-small.webp" alt="" width="400" height="225" loading="lazy"><b>Coal Cellars</b><span>Chutes, furnaces and runaway carts</span></li><li><img src="pictures/roof-3-small.webp" alt="" width="400" height="225" loading="lazy"><b>Ferry Road</b><span>Hop from ferry to ferry. The harbour is cold</span></li><li><img src="pictures/roof-4-small.webp" alt="" width="400" height="225" loading="lazy"><b>Steam Alley</b><span>Ride the steam, but mind the pipes</span></li><li><img src="pictures/roof-5-small.webp" alt="" width="400" height="225" loading="lazy"><b>Slipline</b><span>Tightropes, and planks that don’t last</span></li><li><img src="pictures/roof-6-small.webp" alt="" width="400" height="225" loading="lazy"><b>Clockworks</b><span>Great wheels, pendulums and hammers</span></li><li><img src="pictures/roof-7-small.webp" alt="" width="400" height="225" loading="lazy"><b>Drying Yards</b><span>Bedsheets in the wind</span></li><li><img src="pictures/roof-8-small.webp" alt="" width="400" height="225" loading="lazy"><b>Drowned Ship</b><span>She’s still rolling</span></li><li><img src="pictures/roof-9-small.webp" alt="" width="400" height="225" loading="lazy"><b>Thunderhead</b><span>Lightning, copper and an organ in the clouds</span></li><li><img src="pictures/roof-10-small.webp" alt="" width="400" height="225" loading="lazy"><b>Shadow Theatre</b><span>Only what the spotlight shows is real</span></li><li><img src="pictures/roof-11-small.webp" alt="" width="400" height="225" loading="lazy"><b>The Great Lamp</b><span>Everything you have learned, all the way up</span></li></ul>
+    </section>
+    <section class="two">
+      <figure><a href="steer/"><img src="pictures/friend-9.webp" alt="The Organist, a bat hanging upside down at a great golden pipe organ in the rain" width="1280" height="720" loading="lazy"></a></figure>
+      <div>
+        <h2>The music is in charge</h2>
+        <p>The songs carry silent signals. They turn the sky, wind up every attack and tell you when to go. Learn the tune and you have learned the fight.</p>
+        <p><a href="steer/">See how the songs steer the game</a>, find out <a href="making/">how they were made</a>, or read about <a href="mods/">the home computers</a> where this kind of music began.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script>if (!matchMedia('(any-pointer: fine)').matches) document.getElementById('touch').hidden = false;</script>
+<footer class="foot"><p>Emberjack is a game by Paul, made with Claude. Music by GameComposer, Paul and Hum to Mod. It is drawn with <a href="https://threejs.org">three.js</a>.</p><p>Yes, you may share it. The game is under the <a href="LICENSE.txt">MIT licence</a> and the music under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons BY 4.0</a>: use the songs for anything, as long as you credit “Music from Emberjack by Paul and GameComposer”.</p></footer>
+</body>
+</html>

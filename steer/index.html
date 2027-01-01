@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songs that steer the game · Emberjack</title>
+<meta name="description" content="How silent signals in the songs run the fights, the sky and the story.">
+<meta property="og:title" content="Songs that steer the game · Emberjack">
+<meta property="og:description" content="How silent signals in the songs run the fights, the sky and the story.">
+<meta property="og:image" content="https://pauldprice.github.io/emberjack-game/pictures/share.jpg">
+<meta name="theme-color" content="#0f142b">
+<link rel="icon" href="../icon.svg">
+<style>
+@font-face { font-family: 'Jack Mono'; src: url('../fonts/jetbrains-mono-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jack Mono'; src: url('../fonts/jetbrains-mono-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --deep: #0f142b; --night: #161c38; --panel: #1f274f; --raised: #2b356a; --line: #3b4681;
+  --ink: #f2f4ff; --dim: #aeb8e0; --flame: #ffc24d; --coral: #ff8f9e; --sea: #7fd3d0;
+  --mono: 'Jack Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 1.0625rem/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+[hidden] { display: none !important; }
+img, canvas, svg { display: block; max-width: 100%; } img { height: auto; }
+h1, h2, h3 { font-family: var(--mono); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); } h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); } h3 { font-size: 1.05rem; }
+p { margin: 0 0 1em; } p:last-child { margin-bottom: 0; }
+a { color: var(--flame); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; border-radius: 4px; }
+code, kbd { font-family: var(--mono); font-size: .92em; }
+kbd { padding: .1em .45em; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--panel); white-space: nowrap; }
+.dim { color: var(--dim); }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; padding: .7rem clamp(1rem, 3vw, 2rem); background: var(--deep); }
+.top .home { display: flex; align-items: center; gap: .6rem; font: 700 1.05rem var(--mono); letter-spacing: .06em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.top .home img { width: 28px; height: 28px; }
+.top nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; }
+.top nav a { color: var(--dim); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); border-color: var(--flame); }
+.foot { margin-top: 5rem; padding: 2rem clamp(1rem, 3vw, 2rem); background: var(--deep); color: var(--dim); font-size: .95rem; }
+.foot p { max-width: 70ch; }
+
+.button { display: inline-flex; align-items: center; gap: .55em; padding: .7em 1.4em; border-radius: 10px; font: 700 1.05rem var(--mono); text-decoration: none; background: var(--flame); color: #1b1503; border: 0; cursor: pointer; }
+.button:hover { background: #ffd37d; }
+.button.quiet { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } .button.quiet:hover { background: var(--raised); }
+
+/* Pages to read */
+.page { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+.page > header { padding: clamp(2.2rem, 6vw, 4.5rem) 0 2rem; } .page > header p { font-size: 1.2rem; max-width: 58ch; margin-top: 1rem; color: var(--dim); }
+.page section { margin-top: 3.8rem; } .page section > p, .page section > ul { max-width: 66ch; } .page section > h2 + * { margin-top: 1rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 2.5rem; align-items: center; } .two.start { align-items: start; } .two h2 { margin-bottom: 1rem; } .two h3 { margin-bottom: .4rem; } .three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+figure { margin: 0; } figure img { width: 100%; border-radius: 12px; } figcaption { margin-top: .6rem; font-size: .92rem; color: var(--dim); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-weight: 600; } thead th { color: var(--dim); font-weight: 400; font-size: .92rem; }
+.swatch { display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: .5em; vertical-align: -.04em; }
+
+/* Front page */
+.hero { position: relative; min-height: min(78vh, 44rem); display: grid; align-items: end; overflow: hidden; background: var(--deep); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0f142b 4%, #0f142bcc 34%, transparent 72%); }
+.hero > div { position: relative; z-index: 1; width: 100%; max-width: 78rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 2.6rem; }
+.hero h1 { font-size: clamp(2.6rem, 9vw, 5.6rem); letter-spacing: .05em; color: var(--flame); } .hero p { font-size: clamp(1.1rem, 2.2vw, 1.4rem); max-width: 36ch; margin: .5rem 0 1.5rem; }
+.go { display: flex; flex-wrap: wrap; gap: .8rem; }
+.film { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 15rem), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.page section > ul.film { max-width: none; }
+.film img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; } .film b { display: block; margin-top: .5rem; font: 700 1rem var(--mono); } .film span { font-size: .95rem; color: var(--dim); line-height: 1.45; display: block; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.2rem; margin: 0; align-items: baseline; } .keys dt { white-space: nowrap; } .keys dd { margin: 0; }
+
+/* Links worth a visit */
+.links { list-style: none; margin: 1rem 0 0; padding: 0; } .links li { padding: .7rem 0; border-bottom: 1px solid var(--line); } .links a { font-weight: 600; } .links span { display: block; color: var(--dim); }
+.years { list-style: none; margin: 1.4rem 0 0; padding: 0; } .page section > ol.years { max-width: 48rem; }
+.years li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0 1.2rem; padding: 0 0 1.5rem; position: relative; }
+.years b { font: 700 1.1rem var(--mono); color: var(--flame); } .years h3 { margin-bottom: .25rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+.theatre { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; background: var(--deep); border-radius: 14px; overflow: hidden; margin-top: 1.2rem; }
+.theatre canvas { width: 100%; aspect-ratio: 16/9; } .theatre > div { padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .8rem; }
+#tape { list-style: none; margin: 0; padding: 0; min-height: 12.5rem; } #tape li { padding: .18rem 0; font-size: .95rem; } #tape li:not(:first-child) { opacity: .6; } #tape code { display: inline-block; width: 2.6rem; font-weight: 700; }
+.strip { display: flex; gap: 3px; margin: 1.4rem 0 .4rem; } .strip > div { min-width: 0; flex: var(--n) 1 0; background: var(--raised); border-radius: 6px; padding: .55rem .5rem; font-size: .82rem; line-height: 1.2; min-height: 4.4rem; overflow: hidden; overflow-wrap: anywhere; } .strip > div.hid { background: repeating-linear-gradient(-45deg, #2b356a 0 7px, #252e5d 7px 14px); } .strip b { display: block; font-family: var(--mono); font-weight: 400; color: var(--flame); }
+.cells { font-family: var(--mono); background: #121735; border-radius: 10px; padding: 1rem 1.2rem; overflow-x: auto; white-space: pre; line-height: 1.7; margin: 0; } .cells b { color: var(--flame); background: #ffc24d2b; } .cells i { font-style: normal; color: #6f7bb5; }
+@media (max-width: 52rem) { .theatre { grid-template-columns: 1fr; } #tape { min-height: 0; height: 6rem; overflow: hidden; } .strip { flex-wrap: wrap; } .strip > div { flex: 1 0 28%; min-height: 0; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="home" href="../"><img src="../icon.svg" alt="">EMBERJACK</a><nav aria-label="Pages"><a href="../play/">Play</a><a href="../listen/">Listen</a><a href="../steer/" aria-current="page">Songs that steer</a><a href="../making/">How it was made</a><a href="../mods/">MOD history</a></nav></header>
+<main class="page">
+  <header><h1>Songs that steer the game</h1><p>In most games the music follows the action. In Emberjack it is often the other way round: the song decides when the sky turns, when a friend attacks and when you get your chance.</p></header>
+
+  <section>
+    <h2>Watch a song run a fight</h2>
+    <p>This little stage knows nothing about the fight. It only listens to Pip Quick’s song and does what the song says, as the real game does.</p>
+    <div class="theatre"><canvas id="stage" role="img" aria-label="A small stage where Pip hops, winds up and dashes when the song says so"></canvas><div><button class="button" id="begin" type="button">Play the fight</button><ul id="tape" aria-label="Signals from the song"></ul></div></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Notes nobody hears</h2>
+      <p>A MOD song is a grid of cells. A cell can hold a note, a sound to play it on, and one <em>effect</em>: slide, wobble, fade. Two effects were hardly ever used by musicians, so the songs in Emberjack use them to talk to the game instead.</p>
+      <p><code>E8x</code> sets a mood. <code>8xx</code> is a one-shot trigger. Neither makes a sound. They sit in the pattern beside the notes, so they can never drift out of time with them.</p>
+      <p>The cells beside this show the idea. The 645 signals you can see in the <a href="../listen/">listening room</a> were each placed by the composer, on the exact line where they belong.</p>
+    </div>
+    <pre class="cells" aria-label="Part of a pattern with three signals in it"><i>line  drums       horn</i>
+<i>00</i>    C-3 01 ···  B-2 10 ···
+<i>02</i>    ··· ·· ···  C-3 10 ···
+<i>04</i>    C-3 02 ···  ··· ·· <b>E85</b>  <i>tense</i>
+<i>06</i>    ··· ·· ···  ··· ·· ···
+<i>08</i>    C-3 01 ···  D-3 10 <b>810</b>  <i>get ready</i>
+<i>10</i>    ··· ·· ···  D-3 10 ···
+<i>12</i>    C-3 02 ···  ··· ·· <b>811</b>  <i>attack!</i></pre>
+  </section>
+
+  <section>
+    <h2>Moods change the world</h2>
+    <p>A mood lasts until the next one. It repaints the sky and wakes the scenery, but it never changes the rules. In a fight it is also a promise: <em>tense</em> means look out, and <em>warm</em> means now.</p>
+    <div class="scroll"><table><thead><tr><th scope="col">Mood</th><th scope="col">In the harbour</th></tr></thead><tbody><tr><th scope="row"><i class="swatch" style="background:#7dcfff"></i>normal <code class="dim">E80</code></th><td>The harbour on an ordinary night.</td></tr><tr><th scope="row"><i class="swatch" style="background:#bb9af7"></i>spooky <code class="dim">E81</code></th><td>Fog comes in, bats fly up and the moon grows a face.</td></tr><tr><th scope="row"><i class="swatch" style="background:#8d9be8"></i>storm <code class="dim">E82</code></th><td>Rain, and the sky goes heavy.</td></tr><tr><th scope="row"><i class="swatch" style="background:#f7a8d8"></i>dreamy <code class="dim">E83</code></th><td>The colours soften and everything floats.</td></tr><tr><th scope="row"><i class="swatch" style="background:#ffd75e"></i>triumph <code class="dim">E84</code></th><td>Warm windows, everywhere.</td></tr><tr><th scope="row"><i class="swatch" style="background:#ff9e64"></i>tense <code class="dim">E85</code></th><td>Watch out: something is about to happen.</td></tr><tr><th scope="row"><i class="swatch" style="background:#f0b850"></i>warm <code class="dim">E86</code></th><td>In a fight, the friend is tired: this is your chance.</td></tr><tr><th scope="row"><i class="swatch" style="background:#f7768e"></i>frantic <code class="dim">E87</code></th><td>Flat out. Everything comes quicker.</td></tr></tbody></table></div>
+  </section>
+
+  <section>
+    <h2>Triggers land on the beat</h2>
+    <p>A trigger happens once. The most important pair is <em>get ready</em> and <em>attack</em>. The gap between them hardly changes all through a round, and it is made of music. After a few bars your hands know it, even if your head doesn’t.</p>
+    <div class="scroll"><table><thead><tr><th scope="col">In the song</th><th scope="col">Name</th><th scope="col">What the game does</th></tr></thead><tbody><tr><td><code>810</code></td><td>Get ready</td><td>The friend winds up. This is your warning</td></tr><tr><td><code>811</code></td><td>Attack</td><td>The attack lands, on the beat</td></tr><tr><td><code>812</code></td><td>Big attack</td><td>The big one lands</td></tr><tr><td><code>814</code></td><td>Get ready: low</td><td>A low attack is coming: jump</td></tr><tr><td><code>815</code></td><td>Low attack</td><td>The low attack lands, on the beat</td></tr><tr><td><code>820</code></td><td>A friend arrives</td><td>A saved friend comes to help</td></tr><tr><td><code>821</code></td><td>The missing note</td><td>The lost note comes back, and the lantern lights</td></tr><tr><td><code>801</code></td><td>Flash</td><td>A flash of light</td></tr><tr><td><code>802</code></td><td>Thump</td><td>A thump, and the picture shakes</td></tr><tr><td><code>803</code></td><td>Flicker</td><td>The lamps flicker</td></tr><tr><td><code>804</code></td><td>Lamps flare</td><td>The lamps flare up, one after another</td></tr></tbody></table></div>
+    <p style="margin-top:1rem">A number means the same in every song. So a new song can be written for a fight without touching the game, and a new fight can be built around a song that already exists.</p>
+  </section>
+
+  <section>
+    <h2>Rooms behind the song</h2>
+    <p>And sometimes the game steers the song. After the point where a song loops, the file goes on, into sections that never play by themselves. The game jumps to them when something happens: three lamps left, the last lamp lit, a friend at the door. This is everything inside the one file for First Light, with the hidden rooms striped:</p>
+    <div class="strip"><div class="" style="--n:49.8">The song<b>50 s</b></div><div class="hid" style="--n:13.7">Three lamps left<b>14 s</b></div><div class="hid" style="--n:9.0">Victory<b>4 s</b></div><div class="hid" style="--n:9.0">The fall<b>3 s</b></div><div class="hid" style="--n:9.0">Pip arrives<b>3 s</b></div><div class="hid" style="--n:20.6">Round 1<b>21 s</b></div><div class="hid" style="--n:21.9">Round 2<b>22 s</b></div><div class="hid" style="--n:18.4">Round 3<b>18 s</b></div><div class="hid" style="--n:11.6">Saved<b>12 s</b></div></div>
+    <p class="dim">The jump waits for the right moment. A fanfare comes at once, a new round begins on the next bar, and the finale lets the phrase finish.</p>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>Why it matters so much</h2>
+      <p><strong>It is fair.</strong> Nothing in a fight comes out of nowhere. Every attack is announced, in the picture and in the music, by the same amount of time.</p>
+      <p><strong>You can learn it by ear.</strong> People are good at remembering tunes and bad at remembering stopwatches. A fight you can hum is a fight you can win.</p>
+      <p><strong>It still works in silence.</strong> With the sound off, the game reads the same timings from the song file, and every warning can be seen as well as heard.</p>
+      <p><strong>It tells the story.</strong> Every friend’s song has the same hole in it: a call of three notes that has lost its last one. Save them, and the note comes back on the beat that their lantern lights.</p>
+    </div>
+    <figure><img src="../pictures/friend-0.webp" alt="Jack faces Pip Quick, a hare in a courier's coat, on a rooftop at night" width="1280" height="720" loading="lazy"><figcaption>Pip Quick, out of breath. The mood is warm: go!</figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Small things to listen for</h2>
+    <ul>
+      <li>The <a href="../listen/#map">map’s song</a> is a music box, alone. Every friend you save adds their own instrument, until the whole harbour is playing.</li>
+      <li>When Jack slows down time, the song slows down with him. <a href="../listen/#clockworks">Clockworks</a> was arranged so that it still sounds good that way.</li>
+      <li>Jack’s shadow follows him 2.6 seconds late. In <a href="../listen/#understudy">its song</a> a tuba follows the guitar by the same 2.6 seconds.</li>
+      <li>In <a href="../listen/#slipline">Slipline</a> the bar has seven beats. The ground is never quite where you expect it, on a roof made of tightropes.</li>
+      <li><a href="../listen/#thunderhead">Thunderhead</a> has no thunder in it. In the game, that sound means lightning.</li>
+    </ul>
+    <p>Games have played with this for a long time. LucasArts built a system called <a href="https://en.wikipedia.org/wiki/IMUSE">iMUSE</a> in the early 1990s so that the music in Monkey Island 2 could change with what the player did. MOD files make it easy to try at home: the song is not a recording, so it can turn on any line.</p>
+  </section>
+</main>
+<footer class="foot"><p>Emberjack is a game by Paul, made with Claude. Music by GameComposer, Paul and Hum to Mod. It is drawn with <a href="https://threejs.org">three.js</a>.</p><p>Yes, you may share it. The game is under the <a href="../LICENSE.txt">MIT licence</a> and the music under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons BY 4.0</a>: use the songs for anything, as long as you credit “Music from Emberjack by Paul and GameComposer”.</p></footer>
+<script src="steer.js"></script>
+</body>
+</html>

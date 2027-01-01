@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where MOD music came from · Emberjack</title>
+<meta name="description" content="A short history of trackers, the Amiga and the demoscene, with places to visit.">
+<meta property="og:title" content="Where MOD music came from · Emberjack">
+<meta property="og:description" content="A short history of trackers, the Amiga and the demoscene, with places to visit.">
+<meta property="og:image" content="https://pauldprice.github.io/emberjack-game/pictures/share.jpg">
+<meta name="theme-color" content="#0f142b">
+<link rel="icon" href="../icon.svg">
+<style>
+@font-face { font-family: 'Jack Mono'; src: url('../fonts/jetbrains-mono-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jack Mono'; src: url('../fonts/jetbrains-mono-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --deep: #0f142b; --night: #161c38; --panel: #1f274f; --raised: #2b356a; --line: #3b4681;
+  --ink: #f2f4ff; --dim: #aeb8e0; --flame: #ffc24d; --coral: #ff8f9e; --sea: #7fd3d0;
+  --mono: 'Jack Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 1.0625rem/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+[hidden] { display: none !important; }
+img, canvas, svg { display: block; max-width: 100%; } img { height: auto; }
+h1, h2, h3 { font-family: var(--mono); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); } h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); } h3 { font-size: 1.05rem; }
+p { margin: 0 0 1em; } p:last-child { margin-bottom: 0; }
+a { color: var(--flame); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; border-radius: 4px; }
+code, kbd { font-family: var(--mono); font-size: .92em; }
+kbd { padding: .1em .45em; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--panel); white-space: nowrap; }
+.dim { color: var(--dim); }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; padding: .7rem clamp(1rem, 3vw, 2rem); background: var(--deep); }
+.top .home { display: flex; align-items: center; gap: .6rem; font: 700 1.05rem var(--mono); letter-spacing: .06em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.top .home img { width: 28px; height: 28px; }
+.top nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; }
+.top nav a { color: var(--dim); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); border-color: var(--flame); }
+.foot { margin-top: 5rem; padding: 2rem clamp(1rem, 3vw, 2rem); background: var(--deep); color: var(--dim); font-size: .95rem; }
+.foot p { max-width: 70ch; }
+
+.button { display: inline-flex; align-items: center; gap: .55em; padding: .7em 1.4em; border-radius: 10px; font: 700 1.05rem var(--mono); text-decoration: none; background: var(--flame); color: #1b1503; border: 0; cursor: pointer; }
+.button:hover { background: #ffd37d; }
+.button.quiet { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } .button.quiet:hover { background: var(--raised); }
+
+/* Pages to read */
+.page { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+.page > header { padding: clamp(2.2rem, 6vw, 4.5rem) 0 2rem; } .page > header p { font-size: 1.2rem; max-width: 58ch; margin-top: 1rem; color: var(--dim); }
+.page section { margin-top: 3.8rem; } .page section > p, .page section > ul { max-width: 66ch; } .page section > h2 + * { margin-top: 1rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 2.5rem; align-items: center; } .two.start { align-items: start; } .two h2 { margin-bottom: 1rem; } .two h3 { margin-bottom: .4rem; } .three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+figure { margin: 0; } figure img { width: 100%; border-radius: 12px; } figcaption { margin-top: .6rem; font-size: .92rem; color: var(--dim); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-weight: 600; } thead th { color: var(--dim); font-weight: 400; font-size: .92rem; }
+.swatch { display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: .5em; vertical-align: -.04em; }
+
+/* Front page */
+.hero { position: relative; min-height: min(78vh, 44rem); display: grid; align-items: end; overflow: hidden; background: var(--deep); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0f142b 4%, #0f142bcc 34%, transparent 72%); }
+.hero > div { position: relative; z-index: 1; width: 100%; max-width: 78rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 2.6rem; }
+.hero h1 { font-size: clamp(2.6rem, 9vw, 5.6rem); letter-spacing: .05em; color: var(--flame); } .hero p { font-size: clamp(1.1rem, 2.2vw, 1.4rem); max-width: 36ch; margin: .5rem 0 1.5rem; }
+.go { display: flex; flex-wrap: wrap; gap: .8rem; }
+.film { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 15rem), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.page section > ul.film { max-width: none; }
+.film img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; } .film b { display: block; margin-top: .5rem; font: 700 1rem var(--mono); } .film span { font-size: .95rem; color: var(--dim); line-height: 1.45; display: block; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.2rem; margin: 0; align-items: baseline; } .keys dt { white-space: nowrap; } .keys dd { margin: 0; }
+
+/* Links worth a visit */
+.links { list-style: none; margin: 1rem 0 0; padding: 0; } .links li { padding: .7rem 0; border-bottom: 1px solid var(--line); } .links a { font-weight: 600; } .links span { display: block; color: var(--dim); }
+.years { list-style: none; margin: 1.4rem 0 0; padding: 0; } .page section > ol.years { max-width: 48rem; }
+.years li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0 1.2rem; padding: 0 0 1.5rem; position: relative; }
+.years b { font: 700 1.1rem var(--mono); color: var(--flame); } .years h3 { margin-bottom: .25rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="home" href="../"><img src="../icon.svg" alt="">EMBERJACK</a><nav aria-label="Pages"><a href="../play/">Play</a><a href="../listen/">Listen</a><a href="../steer/">Songs that steer</a><a href="../making/">How it was made</a><a href="../mods/" aria-current="page">MOD history</a></nav></header>
+<main class="page">
+  <header><h1>Where MOD music came from</h1><p>In 1987 a home computer learned to play recorded sounds, and a small program let anybody write songs with them. The files were tiny, free to pass around, and showed you exactly how they were made.</p></header>
+
+  <section class="two">
+    <div>
+      <h2>What is in a MOD?</h2>
+      <p>Two things: a handful of short recorded sounds, called <em>samples</em>, and a grid that says when to play them and how high.</p>
+      <p>An MP3 is a recording of a performance. A MIDI file is a score, and it sounds different on every machine. A MOD is the score <em>and</em> the instruments in one file, so it sounds much the same everywhere.</p>
+      <p>The program for writing them is called a <em>tracker</em>. The grid runs down the screen like a player piano roll, one column for each track. You type the notes on an ordinary keyboard.</p>
+    </div>
+    <figure><img src="../pictures/tracker.webp" alt="The tracker view in the listening room: columns of notes scrolling past a bright line" width="1018" height="365" loading="lazy"><figcaption>First Light, as a tracker shows it. <a href="../listen/">See it move.</a></figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Four voices and a lot of cleverness</h2>
+    <p>The Commodore Amiga’s sound chip, called Paula, could play four samples at once. Four! A drum kit, a bass, chords and a tune had to share them, and musicians found ways:</p>
+    <ul>
+      <li><strong>Fake chords.</strong> Play three notes one after another so fast that the ear hears one shimmering chord. It became the sound of a whole era. You can hear it in <a href="../listen/#first-light">First Light</a>.</li>
+      <li><strong>Sharing a track.</strong> The snare drum cuts into the bass note, and nobody notices.</li>
+      <li><strong>Tiny loops.</strong> A few dozen numbers, repeated forever, make a flute.</li>
+      <li><strong>Echo by hand.</strong> The same tune again, three lines later and quieter, on another track.</li>
+    </ul>
+    <p>Emberjack’s earliest songs, such as the <a href="../listen/#lobby">lobby</a>, use just four tracks. Most of the others use eight, which later trackers allowed.</p>
+  </section>
+
+  <section>
+    <h2>A short history</h2>
+    <ol class="years">
+      <li><b>1987</b><div><h3>The Ultimate Soundtracker</h3><p>Karsten Obarski, in Germany, writes a music program for the Amiga while helping a friend with the music for a game. It has four tracks and room for 15 samples. It gives the whole family its name: tracker.</p></div></li>
+      <li><b>1989</b><div><h3>NoiseTracker</h3><p>Fans had already been taking Soundtracker apart and improving it. Two Swedes, Mahoney and Kaktus, release one of the best-loved versions.</p></div></li>
+      <li><b>1990</b><div><h3>ProTracker</h3><p>The version that became the standard on the Amiga. When people say “a MOD”, this is usually the format they mean, and it is the one Emberjack’s player follows.</p></div></li>
+      <li><b>early 90s</b><div><h3>The demoscene</h3><p>Groups of teenagers all over Europe compete to make computers do impossible things, in small programs called demos, set to tracker music. Songs travel by post on floppy disks, and by telephone between bulletin boards. You could open anybody’s song, see how it was done, and learn.</p></div></li>
+      <li><b>1994</b><div><h3>On to the PC</h3><p>Scream Tracker 3, from the Finnish group Future Crew, and FastTracker 2, from the Swedish group Triton, bring more tracks and better instruments. Impulse Tracker follows in 1995.</p></div></li>
+      <li><b>1996</b><div><h3>The Mod Archive</h3><p>A home for all those songs on the web. It is still there, and still free.</p></div></li>
+      <li><b>late 90s</b><div><h3>In the shops</h3><p>Big games use tracker music, among them Jazz Jackrabbit, Unreal and Deus Ex. A song that is made of parts can change with the action.</p></div></li>
+      <li><b>2020</b><div><h3>Heritage</h3><p>Finland puts the demoscene on its national list of living heritage. Germany and Poland follow in 2021, and the Netherlands in 2023.</p></div></li>
+    </ol>
+    <p class="dim">Trackers didn’t come from nowhere: there were programs on the Commodore 64 that looked a little like them. Soundtracker’s step was to do it with recorded sounds. Sources: Wikipedia on <a href="https://en.wikipedia.org/wiki/Ultimate_Soundtracker">Soundtracker</a>, <a href="https://en.wikipedia.org/wiki/Music_tracker">trackers</a> and the <a href="https://en.wikipedia.org/wiki/Demoscene">demoscene</a>. They don’t all agree on the year of ProTracker.</p>
+  </section>
+
+  <section>
+    <h2>Fun places to visit</h2>
+    <div class="two start">
+      <div>
+        <h3>Listen</h3>
+        <ul class="links">
+          <li><a href="https://modarchive.org/">The Mod Archive</a><span>A huge, free collection. Try the random button.</span></li>
+          <li><a href="https://chiptune.app/">Chip Player JS</a><span>Thousands of tunes from old games and computers, playing in your browser.</span></li>
+          <li><a href="https://scenestream.net/demovibes/">Nectarine</a><span>A radio station for the demoscene, chosen by its listeners.</span></li>
+          <li><a href="https://amp.dascene.net/">Amiga Music Preservation</a><span>Who wrote what, with photographs and stories.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Try it yourself</h3>
+        <ul class="links">
+          <li><a href="https://www.stef.be/bassoontracker/">BassoonTracker</a><span>An Amiga tracker in a web page. Nothing to install: the best place to start.</span></li>
+          <li><a href="https://openmpt.org/">OpenMPT</a><span>A full modern tracker for Windows, free.</span></li>
+          <li><a href="https://milkytracker.org/">MilkyTracker</a><span>In the style of FastTracker 2. It runs on almost anything, Raspberry Pi included.</span></li>
+          <li><a href="https://16-bits.org/pt2.php">ProTracker 2 clone</a><span>As close to the real Amiga program as it gets.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Look around</h3>
+        <ul class="links">
+          <li><a href="https://www.pouet.net/">Pouët</a><span>Where the demoscene shows its work and argues about it.</span></li>
+          <li><a href="https://demozoo.org/">Demozoo</a><span>Demos, music and the people behind them.</span></li>
+          <li><a href="https://en.wikipedia.org/wiki/Second_Reality">Second Reality</a><span>The 1993 demo by Future Crew that everybody remembers.</span></li>
+          <li><a href="https://demoscene-the-art-of-coding.net/">The Art of Coding</a><span>The campaign to have the demoscene recognised as culture.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Read</h3>
+        <ul class="links">
+          <li><a href="https://www.exotica.org.uk/mirrors/borrowedtime/bttp/Lazarus/features/karstenobarski.html">Karsten Obarski, a retrospective</a><span>About the person who started it all, written in 1998.</span></li>
+          <li><a href="https://xavier.borderie.net/blog/2024/03/19/soundtracker-origins-interlude-exploring-the-cambrian-explosion/">Soundtracker origins</a><span>A detective story about all the early versions.</span></li>
+          <li><a href="https://en.wikipedia.org/wiki/MOD_(file_format)">The MOD format</a><span>What every byte in the file is for.</span></li>
+          <li><a href="https://splice.com/blog/adaptive-music-video-games/">A history of adaptive music</a><span>Games whose music listens to the player.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open one of ours</h2>
+    <p>Every song in the <a href="../listen/">listening room</a> has a link to its file. Save it, open it in BassoonTracker, OpenMPT or MilkyTracker, and take it apart. That is how most tracker musicians learned.</p>
+    <p class="dim">One warning: some players read the two effects we use as signals as “move the sound left or right”. If a fight wanders between your ears, that is why.</p>
+  </section>
+</main>
+<footer class="foot"><p>Emberjack is a game by Paul, made with Claude. Music by GameComposer, Paul and Hum to Mod. It is drawn with <a href="https://threejs.org">three.js</a>.</p><p>Yes, you may share it. The game is under the <a href="../LICENSE.txt">MIT licence</a> and the music under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons BY 4.0</a>: use the songs for anything, as long as you credit “Music from Emberjack by Paul and GameComposer”.</p></footer>
+</body>
+</html>

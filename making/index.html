@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the music was made · Emberjack</title>
+<meta name="description" content="From a hum to a song: Paul, Hum to Mod and GameComposer.">
+<meta property="og:title" content="How the music was made · Emberjack">
+<meta property="og:description" content="From a hum to a song: Paul, Hum to Mod and GameComposer.">
+<meta property="og:image" content="https://pauldprice.github.io/emberjack-game/pictures/share.jpg">
+<meta name="theme-color" content="#0f142b">
+<link rel="icon" href="../icon.svg">
+<style>
+@font-face { font-family: 'Jack Mono'; src: url('../fonts/jetbrains-mono-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Jack Mono'; src: url('../fonts/jetbrains-mono-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --deep: #0f142b; --night: #161c38; --panel: #1f274f; --raised: #2b356a; --line: #3b4681;
+  --ink: #f2f4ff; --dim: #aeb8e0; --flame: #ffc24d; --coral: #ff8f9e; --sea: #7fd3d0;
+  --mono: 'Jack Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--ink); font: 1.0625rem/1.65 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+[hidden] { display: none !important; }
+img, canvas, svg { display: block; max-width: 100%; } img { height: auto; }
+h1, h2, h3 { font-family: var(--mono); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); } h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); } h3 { font-size: 1.05rem; }
+p { margin: 0 0 1em; } p:last-child { margin-bottom: 0; }
+a { color: var(--flame); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--flame); outline-offset: 3px; border-radius: 4px; }
+code, kbd { font-family: var(--mono); font-size: .92em; }
+kbd { padding: .1em .45em; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--panel); white-space: nowrap; }
+.dim { color: var(--dim); }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.6rem; padding: .7rem clamp(1rem, 3vw, 2rem); background: var(--deep); }
+.top .home { display: flex; align-items: center; gap: .6rem; font: 700 1.05rem var(--mono); letter-spacing: .06em; color: var(--ink); text-decoration: none; margin-right: auto; }
+.top .home img { width: 28px; height: 28px; }
+.top nav { display: flex; flex-wrap: wrap; gap: .2rem 1.3rem; }
+.top nav a { color: var(--dim); text-decoration: none; padding: .25rem 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { color: var(--ink); } .top nav a[aria-current] { color: var(--ink); border-color: var(--flame); }
+.foot { margin-top: 5rem; padding: 2rem clamp(1rem, 3vw, 2rem); background: var(--deep); color: var(--dim); font-size: .95rem; }
+.foot p { max-width: 70ch; }
+
+.button { display: inline-flex; align-items: center; gap: .55em; padding: .7em 1.4em; border-radius: 10px; font: 700 1.05rem var(--mono); text-decoration: none; background: var(--flame); color: #1b1503; border: 0; cursor: pointer; }
+.button:hover { background: #ffd37d; }
+.button.quiet { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } .button.quiet:hover { background: var(--raised); }
+
+/* Pages to read */
+.page { max-width: 68rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+.page > header { padding: clamp(2.2rem, 6vw, 4.5rem) 0 2rem; } .page > header p { font-size: 1.2rem; max-width: 58ch; margin-top: 1rem; color: var(--dim); }
+.page section { margin-top: 3.8rem; } .page section > p, .page section > ul { max-width: 66ch; } .page section > h2 + * { margin-top: 1rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 2.5rem; align-items: center; } .two.start { align-items: start; } .two h2 { margin-bottom: 1rem; } .two h3 { margin-bottom: .4rem; } .three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+figure { margin: 0; } figure img { width: 100%; border-radius: 12px; } figcaption { margin-top: .6rem; font-size: .92rem; color: var(--dim); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .55rem 1rem .55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; } th { font-weight: 600; } thead th { color: var(--dim); font-weight: 400; font-size: .92rem; }
+.swatch { display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: .5em; vertical-align: -.04em; }
+
+/* Front page */
+.hero { position: relative; min-height: min(78vh, 44rem); display: grid; align-items: end; overflow: hidden; background: var(--deep); }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0f142b 4%, #0f142bcc 34%, transparent 72%); }
+.hero > div { position: relative; z-index: 1; width: 100%; max-width: 78rem; margin: 0 auto; padding: 2rem clamp(1rem, 3vw, 2rem) 2.6rem; }
+.hero h1 { font-size: clamp(2.6rem, 9vw, 5.6rem); letter-spacing: .05em; color: var(--flame); } .hero p { font-size: clamp(1.1rem, 2.2vw, 1.4rem); max-width: 36ch; margin: .5rem 0 1.5rem; }
+.go { display: flex; flex-wrap: wrap; gap: .8rem; }
+.film { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 15rem), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.page section > ul.film { max-width: none; }
+.film img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; } .film b { display: block; margin-top: .5rem; font: 700 1rem var(--mono); } .film span { font-size: .95rem; color: var(--dim); line-height: 1.45; display: block; }
+.keys { display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.2rem; margin: 0; align-items: baseline; } .keys dt { white-space: nowrap; } .keys dd { margin: 0; }
+
+/* Links worth a visit */
+.links { list-style: none; margin: 1rem 0 0; padding: 0; } .links li { padding: .7rem 0; border-bottom: 1px solid var(--line); } .links a { font-weight: 600; } .links span { display: block; color: var(--dim); }
+.years { list-style: none; margin: 1.4rem 0 0; padding: 0; } .page section > ol.years { max-width: 48rem; }
+.years li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0 1.2rem; padding: 0 0 1.5rem; position: relative; }
+.years b { font: 700 1.1rem var(--mono); color: var(--flame); } .years h3 { margin-bottom: .25rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header class="top"><a class="home" href="../"><img src="../icon.svg" alt="">EMBERJACK</a><nav aria-label="Pages"><a href="../play/">Play</a><a href="../listen/">Listen</a><a href="../steer/">Songs that steer</a><a href="../making/" aria-current="page">How it was made</a><a href="../mods/">MOD history</a></nav></header>
+<main class="page">
+  <header><h1>How the music was made</h1><p>A person with tunes in their head, two AI helpers, and a music program that looks like 1990. This is how thirty pieces of music got written.</p></header>
+
+  <section>
+    <h2>Who did what</h2>
+    <div class="two start three">
+      <div><h3>Paul</h3><p>Made the game’s world and decided how everything should sound. Hummed, sang, beatboxed and played guitar. Wrote the tunes for The Climb, Strange Duet and the Shadow Theatre. And had the last word on all of it.</p></div>
+      <div><h3>Hum to Mod</h3><p>A tool made for this project, by Paul and an AI (Claude). It listens to a voice, a guitar or a keyboard and turns what it hears into notes for a tracker. It can also sketch short ideas from a few words.</p></div>
+      <div><h3>GameComposer</h3><p>A Claude session whose only job was the music. It turned tunes and wishes into full songs, wrote the fights, and placed the signals that steer the game. It can’t hear, so it relied on Paul’s ears.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>From a hum to a song</h2>
+    <ol class="years steps">
+      <li><b>1</b><div><h3>Sing it</h3><p>The screen counts in and Paul hums, plays or taps a beat with their mouth. Hum to Mod can also play a song that isn’t finished yet, so that a new part can be sung over it.</p></div></li>
+      <li><b>2</b><div><h3>Read it</h3><p>The tool works out the notes, the timing and the key, and says how sure it is of each one. A dial from 0 to 10 decides how much to tidy up: 0 keeps every wobble, 10 puts each note neatly on the beat and in the key. A voice is rarely exact, and the interesting part is telling a mistake from a slide that was meant.</p></div></li>
+      <li><b>3</b><div><h3>Hand it over</h3><p>What comes out is a clue sheet, written the way a tracker writes music, along with notes such as “slides up into this one” or “not sure here: it could be an F”.</p></div></li>
+      <li><b>4</b><div><h3>Build it</h3><p>GameComposer adds bass, chords, drums, a second tune and a shape: somewhere to start, somewhere to go, a quiet place and a way home. It writes in <a href="https://github.com/jbheren/smpltrckr">smpltrckr</a>, a tracker that a person and an AI can have open at the same time.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>From a level to a song</h2>
+    <p>Other songs started from the place and not from a tune. They mostly went like this:</p>
+    <ol class="years steps">
+      <li><b>1</b><div><h3>A brief</h3><p>What is this roof like? What moves, what is dangerous, who lives here? Coal Cellars wants weight and drips. Drying Yards wants wind.</p></div></li>
+      <li><b>2</b><div><h3>Four sketches</h3><p>Four short, quite different answers, each a verse and a chorus. Some came from GameComposer and some from Hum to Mod’s idea mode.</p></div></li>
+      <li><b>3</b><div><h3>Choose by ear</h3><p>For the Coal Cellars and the Clockworks it was a blind test, called just A, B, C and D. The winner was often a mixture: this one’s verse, that one’s chorus.</p></div></li>
+      <li><b>4</b><div><h3>The whole song</h3><p>Written out over eight tracks, with a mood for each part, and with its hidden sections: the finale, the victory and the fall.</p></div></li>
+      <li><b>5</b><div><h3>The fight</h3><p>The friend’s music is made from the same tunes, so that it feels like the same place gone wrong. The composer sets down every warning and every attack, and the game is built around them.</p></div></li>
+      <li><b>6</b><div><h3>Play it</h3><p>Then Paul fought the fight. Too fast? Too loud? Can you tell what is coming? Songs and game went back and forth until it felt right.</p></div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Four songs and where they came from</h2>
+    <ul class="film">
+      <li><a href="../listen/#the-climb"><img src="../pictures/stair-small.webp" alt="" width="400" height="225" loading="lazy"></a><b>The Climb</b><span>Paul’s own beat, piano, bass and rising tune. GameComposer added harp, strings and a second voice, and let it reach its top note at last.</span></li>
+      <li><a href="../listen/#shadow-theatre"><img src="../pictures/roof-10-small.webp" alt="" width="400" height="225" loading="lazy"></a><b>Shadow Theatre</b><span>Two sad melodies Paul played on guitar, sped up into a tango. Every note of them is still there.</span></li>
+      <li><a href="../listen/#drowned-ship"><img src="../pictures/roof-8-small.webp" alt="" width="400" height="225" loading="lazy"></a><b>Drowned Ship</b><span>A song from idea mode called “Pumpkins and Crows”. It wasn’t meant for the game, until it turned out to be exactly right for a wreck.</span></li>
+      <li><a href="../listen/#coal-cellars"><img src="../pictures/roof-2-small.webp" alt="" width="400" height="225" loading="lazy"></a><b>Coal Cellars</b><span>Three winners of one blind test, joined together. One of them hinted at a mole, and became Clinker’s tune.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Why MOD files?</h2>
+    <p>All the music in the game fits in about 5 MB, less than one song usually takes as an MP3 at top quality. That is because a MOD holds the instructions and the instruments, not a recording. It also means that the game can jump to any line, change the speed, or take one friend’s instrument out, while it plays.</p>
+    <p>There is an older reason too. Emberjack is a love letter to the games of the late 1980s and early 90s, and <a href="../mods/">this is how those games sang</a>.</p>
+  </section>
+</main>
+<footer class="foot"><p>Emberjack is a game by Paul, made with Claude. Music by GameComposer, Paul and Hum to Mod. It is drawn with <a href="https://threejs.org">three.js</a>.</p><p>Yes, you may share it. The game is under the <a href="../LICENSE.txt">MIT licence</a> and the music under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons BY 4.0</a>: use the songs for anything, as long as you credit “Music from Emberjack by Paul and GameComposer”.</p></footer>
+</body>
+</html>
